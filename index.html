@@ -1,0 +1,234 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+  <title>Shahriar Hasan Apurbo | CSE Student Portfolio</title>
+  <meta name="description" content="Portfolio of Shahriar Hasan Apurbo, a Computer Science and Engineering student at East West University, Dhaka.">
+  <meta name="theme-color" content="#050506">
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Inter+Tight:wght@500;700;800;900&family=Space+Mono:wght@400;700&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="styles.css">
+</head>
+<body>
+  <a class="skip-link" href="#main-content">Skip to content</a>
+  <div class="scroll-progress" aria-hidden="true"></div>
+
+  <nav class="site-nav" aria-label="Primary">
+    <div class="wrap">
+      <a class="brand" href="#top" id="nav-brand">Shahriar.</a>
+      <ul id="links">
+        <li><a href="#about">About</a></li>
+        <li><a href="#education">Education</a></li>
+        <li><a href="#projects">Projects</a></li>
+        <li><a href="#achievements">Achievements</a></li>
+        <li><a href="#contact">Contact</a></li>
+      </ul>
+      <div class="nav-actions">
+        <button type="button" class="nav-tool" id="blueprint-toggle" aria-pressed="false" title="Toggle CSS blueprint grid (B)">Grid</button>
+        <button type="button" class="nav-tool" id="theme-toggle" aria-pressed="false" title="Toggle light or dark contrast">Light</button>
+        <button type="button" class="nav-tool" id="cmd-trigger" data-compact-hide title="Quick jump command palette (Ctrl+K or /)">⌘K</button>
+        <button type="button" id="menu" aria-expanded="false" aria-controls="links">Menu</button>
+      </div>
+    </div>
+  </nav>
+
+  <header id="top" aria-label="Shahriar Hasan Apurbo, portfolio 2026">
+    <h1 class="hero-sr">Shahriar Hasan Apurbo</h1>
+    <div class="big l" aria-hidden="true">APU</div>
+    <div class="big r" aria-hidden="true">RBO</div>
+    <div class="slash" aria-hidden="true"></div>
+    <div class="slash b" aria-hidden="true"></div>
+
+    <picture class="hero">
+      <img
+        src="Cyber Ronin Samurai Character Render.png"
+        width="736"
+        height="1104"
+        fetchpriority="high"
+        decoding="async"
+        alt="Samurai robot illustration">
+    </picture>
+
+    <p class="meta meta-1"><span>Study</span>Computer Science<br>&amp; Engineering</p>
+    <p class="meta meta-2"><span>Focus</span>Game Dev<br>Web Systems</p>
+    <p class="meta meta-3"><span>Tools</span>Unity / C#<br>JavaScript</p>
+    <p class="meta meta-4"><span>Status</span>Undergraduate<br>Builder</p>
+
+    <div class="port" aria-hidden="true">PORT<b>FOLIO</b></div>
+    <div class="year" aria-hidden="true"><i>20</i>26</div>
+
+    <div class="hero-bar">
+      <div class="hero-tags">
+        <a class="tag" href="#about">About</a>
+        <a class="tag" href="#contact">Contact</a>
+      </div>
+      <span class="star" aria-hidden="true">✦</span>
+      <span class="star" aria-hidden="true">✦</span>
+      <span class="star" aria-hidden="true">✦</span>
+      <div class="hero-tags hero-tags-right">
+        <a class="tag" href="#projects">Projects</a>
+        <a class="tag" href="#achievements">Achievements</a>
+      </div>
+    </div>
+  </header>
+
+  <div class="mq" aria-hidden="true">
+    <div class="mq-track" id="mq-track"></div>
+  </div>
+
+  <main id="main-content">
+    <section id="about">
+      <div class="wrap two">
+        <div class="about-copy">
+          <span class="eyebrow">01 // Profile &amp; Stack</span>
+          <h2>Hi, I’m Apurbo</h2>
+          <p>I’m a Computer Science &amp; Engineering undergraduate learning by shipping real builds. My core focus spans responsive 2D gameplay mechanics in Unity/C#, modern web interfaces, and algorithmic problem solving.</p>
+          <p>Press <kbd>⌘K</kbd> or <kbd>/</kbd> anywhere for quick navigation, or toggle <strong>Grid</strong> in the header to inspect the CSS layout system live.</p>
+        </div>
+        <div class="skills-panel">
+          <p class="skills-hint">Tap or hover a skill to see how I use it</p>
+          <div class="chips" id="skills-list"></div>
+          <div id="skill-popover" class="skill-popover" role="tooltip" hidden>
+            <strong id="skill-pop-meta"></strong>
+            <p id="skill-pop-detail"></p>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <section id="projects">
+      <div class="wrap">
+        <span class="eyebrow">02 // Selected Builds</span>
+        <div class="section-head">
+          <h2>Projects</h2>
+          <div class="row" id="filters" role="group" aria-label="Filter projects by category"></div>
+        </div>
+        <div class="grid" id="cards" aria-live="polite"></div>
+      </div>
+    </section>
+
+    <section id="achievements">
+      <div class="wrap">
+        <span class="eyebrow">03 // Milestones &amp; Proof</span>
+        <h2>Achievements</h2>
+        <ol class="timeline" id="timeline"></ol>
+      </div>
+    </section>
+
+    <section id="contact">
+      <div class="wrap two">
+        <div>
+          <span class="eyebrow">04 // Direct Signal</span>
+          <h2>Let’s work together</h2>
+          <p class="contact-lead">Looking for a CSE intern, Unity gameplay collaborator, or frontend systems builder? Copy my email or compose a message below.</p>
+          <div class="copy-wrap">
+            <button type="button" id="copy">Copy my email</button>
+            <span id="copy-feedback" role="status" aria-live="polite">Copied!</span>
+            <span class="email-pill" id="email-display"></span>
+          </div>
+        </div>
+
+        <form id="form" novalidate>
+          <div class="field" id="field-name">
+            <label for="contact-name">Your name</label>
+            <input id="contact-name" name="name" type="text" autocomplete="name" placeholder="e.g. Nadia Rahman" required minlength="2">
+            <span class="field-err" id="err-name" aria-live="polite"></span>
+          </div>
+
+          <div class="field" id="field-msg">
+            <label for="contact-msg">Project or message</label>
+            <textarea id="contact-msg" name="msg" rows="4" placeholder="Tell me about the internship, game prototype, or web project..." required minlength="10"></textarea>
+            <span class="field-err" id="err-msg" aria-live="polite"></span>
+          </div>
+
+          <div class="form-actions">
+            <button type="submit" class="sun">Open in email app</button>
+            <button type="button" class="btn-ghost" id="toggle-fallback">No email app?</button>
+          </div>
+
+          <div class="mailto-fallback" id="mailto-fallback" hidden>
+            <p>If your browser or device doesn’t open a mail client automatically, send directly to <strong id="fallback-addr"></strong>:</p>
+            <div class="row">
+              <a class="btn" id="gmail-link" target="_blank" rel="noopener">Open in Gmail</a>
+              <button type="button" id="copy-draft">Copy formatted message</button>
+            </div>
+          </div>
+        </form>
+      </div>
+    </section>
+  </main>
+
+  <footer>
+    <div class="wrap">
+      <div class="cols">
+        <div>
+          <h3 id="footer-name">Shahriar Hasan Apurbo</h3>
+          <p class="footer-sub" id="footer-role">CSE Undergraduate — Game Dev &amp; Web Systems</p>
+        </div>
+        <div class="row" id="social"></div>
+        <a class="btn" href="#top">Back to top ↑</a>
+      </div>
+      <small>
+        <span>© <span id="year">2026</span> Shahriar Hasan Apurbo. Built with modern semantic CSS &amp; vanilla JS.</span>
+        <span>Press / or Ctrl+K for command palette</span>
+      </small>
+    </div>
+  </footer>
+
+  <!-- Case Study Drawer -->
+  <dialog id="modal" class="case-drawer" aria-labelledby="modal-title">
+    <div class="drawer-shell">
+      <div class="drawer-topbar">
+        <span class="drawer-kicker" id="modal-kicker"></span>
+        <form method="dialog"><button type="submit" id="modal-close" aria-label="Close case study">Close ✕</button></form>
+      </div>
+      <img class="drawer-hero-img" id="modal-img" alt="" loading="lazy" decoding="async">
+      <div>
+        <h3 id="modal-title"></h3>
+        <p id="modal-summary" style="margin-top:8px;color:var(--mute)"></p>
+      </div>
+      <div class="drawer-grid">
+        <div class="drawer-box">
+          <h4>About this project</h4>
+          <p id="modal-arch"></p>
+        </div>
+        <div class="drawer-box">
+          <h4>Highlights</h4>
+          <ul id="modal-highlights"></ul>
+        </div>
+      </div>
+      <div class="drawer-box">
+        <h4>Tech Stack</h4>
+        <div class="row" id="modal-stack" style="margin-top:6px"></div>
+      </div>
+      <div class="drawer-nav">
+        <div class="row" id="modal-links"></div>
+        <div class="row">
+          <button type="button" id="modal-prev">← Prev</button>
+          <button type="button" id="modal-next">Next →</button>
+        </div>
+      </div>
+    </div>
+  </dialog>
+
+  <!-- Quick-Jump Command Palette -->
+  <dialog id="palette" aria-label="Quick navigation command palette">
+    <div class="palette-head">
+      <span>⌘K</span>
+      <input id="palette-input" type="search" placeholder="Jump to section, filter projects, copy email..." aria-label="Search commands">
+      <form method="dialog"><button type="submit" class="btn-ghost" style="min-height:32px;padding:6px 10px">Esc</button></form>
+    </div>
+    <div class="palette-list" id="palette-list" role="listbox"></div>
+    <div class="palette-foot">
+      <span>↑↓ Navigate · ↵ Select</span>
+      <span>Esc to close</span>
+    </div>
+  </dialog>
+
+  <script src="portfolio-data.js" defer></script>
+  <script src="effects.js" defer></script>
+  <script src="app.js" defer></script>
+</body>
+</html>
